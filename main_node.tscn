@@ -1,0 +1,122 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwndssikpjpv6"]
+
+[ext_resource type="Script" uid="uid://jbjsgtn6pipi" path="res://flag_logic.gd" id="1_621oa"]
+[ext_resource type="Script" uid="uid://dmqvnnnpem23c" path="res://draw_cell_node.gd" id="1_lwogq"]
+[ext_resource type="Script" uid="uid://cdr16w6p2sff1" path="res://camera_2d_2.gd" id="1_wywo8"]
+[ext_resource type="Script" uid="uid://n1jrjkrgilw4" path="res://control_cell_node.gd" id="2_dhalm"]
+[ext_resource type="Script" uid="uid://ci7wci75t5xbq" path="res://options_menu.gd" id="3_bxfy6"]
+[ext_resource type="Script" uid="uid://b3vnxwp5lt2g7" path="res://connection_cell_node.gd" id="3_scfaf"]
+
+[node name="MainNode" type="Node2D"]
+
+[node name="OptionsMenu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_bxfy6")
+
+[node name="ButtonsInterface" type="GridContainer" parent="OptionsMenu"]
+layout_mode = 2
+offset_right = 241.0
+offset_bottom = 101.0
+
+[node name="outputConnectionButton" type="Button" parent="OptionsMenu/ButtonsInterface"]
+layout_mode = 2
+text = "Output Connection"
+
+[node name="inputConnectionButton" type="Button" parent="OptionsMenu/ButtonsInterface"]
+layout_mode = 2
+text = "Input Connection"
+
+[node name="giveNormalFlagButton" type="Button" parent="OptionsMenu/ButtonsInterface"]
+layout_mode = 2
+text = "Give normal flag"
+
+[node name="giveANDFlagButton" type="Button" parent="OptionsMenu/ButtonsInterface"]
+layout_mode = 2
+text = "Give AND Flag"
+
+[node name="giveXorFlagButton" type="Button" parent="OptionsMenu/ButtonsInterface"]
+layout_mode = 2
+text = "Give XOR Flag"
+
+[node name="GiveXnorFlagButton" type="Button" parent="OptionsMenu/ButtonsInterface"]
+layout_mode = 2
+text = "Give XNOR Flag"
+
+[node name="GiveNandFlagButton" type="Button" parent="OptionsMenu/ButtonsInterface"]
+layout_mode = 2
+text = "Give NAND Flag"
+
+[node name="RemoveFlagButton" type="Button" parent="OptionsMenu/ButtonsInterface"]
+layout_mode = 2
+text = "Remove Flag"
+
+[node name="NumberInputTitle" type="Label" parent="OptionsMenu/ButtonsInterface"]
+layout_mode = 2
+text = "Number of input"
+
+[node name="NumberInput" type="SpinBox" parent="OptionsMenu/ButtonsInterface"]
+layout_mode = 2
+min_value = 1.0
+value = 1.0
+
+[node name="MainCamera" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+script = ExtResource("1_wywo8")
+
+[node name="UI" type="Control" parent="MainCamera"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainCamera/UI"]
+layout_mode = 0
+offset_left = -540.0
+offset_top = 193.0
+offset_right = -416.0
+offset_bottom = 294.0
+
+[node name="reset_all_flags" type="Button" parent="MainCamera/UI/VBoxContainer"]
+layout_mode = 2
+text = "Reset all flags"
+
+[node name="accelerate_time" type="Button" parent="MainCamera/UI/VBoxContainer"]
+layout_mode = 2
+text = "Acelerate Time"
+
+[node name="pause_continue" type="Button" parent="MainCamera/UI/VBoxContainer"]
+layout_mode = 2
+text = "Pause"
+
+[node name="FlagLogic" type="Node2D" parent="."]
+script = ExtResource("1_621oa")
+
+[node name="DrawCellNode" type="Node2D" parent="."]
+script = ExtResource("1_lwogq")
+
+[node name="ControlCellNode" type="Node2D" parent="."]
+script = ExtResource("2_dhalm")
+
+[node name="ConnectionCellNode" type="Node2D" parent="."]
+script = ExtResource("3_scfaf")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Cells" type="Node2D" parent="."]
+
+[connection signal="pressed" from="OptionsMenu/ButtonsInterface/outputConnectionButton" to="ConnectionCellNode" method="_on_output_connection_button_pressed"]
+[connection signal="pressed" from="OptionsMenu/ButtonsInterface/inputConnectionButton" to="ConnectionCellNode" method="_on_connect_button_pressed"]
+[connection signal="pressed" from="OptionsMenu/ButtonsInterface/giveNormalFlagButton" to="ControlCellNode" method="_on_give_normal_flag_button_pressed"]
+[connection signal="pressed" from="OptionsMenu/ButtonsInterface/giveANDFlagButton" to="ControlCellNode" method="_on_give_and_flag_button_pressed"]
+[connection signal="pressed" from="OptionsMenu/ButtonsInterface/giveXorFlagButton" to="ControlCellNode" method="_on_give_xor_flag_button_pressed"]
+[connection signal="pressed" from="OptionsMenu/ButtonsInterface/GiveXnorFlagButton" to="ControlCellNode" method="_on_give_xnor_flag_button_pressed"]
+[connection signal="pressed" from="OptionsMenu/ButtonsInterface/GiveNandFlagButton" to="ControlCellNode" method="_on_give_nand_flag_button_pressed"]
+[connection signal="pressed" from="OptionsMenu/ButtonsInterface/RemoveFlagButton" to="ControlCellNode" method="_on_remove_flag_button_pressed"]
+[connection signal="value_changed" from="OptionsMenu/ButtonsInterface/NumberInput" to="FlagLogic" method="_on_change_of_number_input"]
+[connection signal="pressed" from="MainCamera/UI/VBoxContainer/reset_all_flags" to="ControlCellNode" method="_on_reset_all_flags_pressed"]
+[connection signal="pressed" from="MainCamera/UI/VBoxContainer/accelerate_time" to="ControlCellNode" method="_on_accelerate_time_pressed"]
+[connection signal="pressed" from="MainCamera/UI/VBoxContainer/pause_continue" to="ControlCellNode" method="_on_pause_continue_pressed"]
